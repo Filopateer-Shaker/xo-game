@@ -67,3 +67,6 @@ h1 { margin: 0; }
   :root { --cell-size: min(28vw, 100px); }
   .cell { font-size: 2.2rem; }
 }
+
+
+.cell.win { background: var(--accent); color: var(--bg); }

@@ -52,6 +52,7 @@ function finishMove() {
   if (line) {
     gameOver = true;
     statusEl.textContent = `Player ${current} wins!`;
+    highlightLine(line);
     return;
   }
   if (isDraw()) {
@@ -60,4 +61,9 @@ function finishMove() {
     return;
   }
   switchTurn();
+}
+
+
+function highlightLine(line) {
+  line.forEach(index => cells[index].classList.add('win'));
 }
