@@ -14,3 +14,18 @@ function placeMark(index) {
 function isCellFree(index) {
   return board[index] === '' && !gameOver;
 }
+
+
+function switchTurn() {
+  current = current === 'X' ? 'O' : 'X';
+  statusEl.textContent = `Player ${current}'s turn`;
+}
+
+function handleClick(event) {
+  const index = Number(event.currentTarget.dataset.index);
+  if (!isCellFree(index)) return;
+  placeMark(index);
+  switchTurn();
+}
+
+cells.forEach(cell => cell.addEventListener('click', handleClick));
