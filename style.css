@@ -44,3 +44,26 @@ h1 { margin: 0; }
   background: var(--surface);
   color: var(--text);
 }
+
+
+.cell { cursor: pointer; transition: background 0.15s, transform 0.15s; }
+.cell:hover { background: #45475a; transform: scale(1.04); }
+.cell.x { color: var(--x-color); }
+.cell.o { color: var(--o-color); }
+
+.controls { display: flex; gap: 8px; }
+.controls button {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  :root { --cell-size: min(28vw, 100px); }
+  .cell { font-size: 2.2rem; }
+}
