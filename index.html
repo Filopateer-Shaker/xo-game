@@ -7,8 +7,15 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <h1>XO Game</h1>
     <p id="status">Player X's turn</p>
+      <div id="scoreboard">
+    <div>X <span id="score-x">0</span></div>
+    <div>Draws <span id="score-draw">0</span></div>
+    <div>O <span id="score-o">0</span></div>
+  </div>
+
   <div id="board">
     <button class="cell" data-index="0"></button>
     <button class="cell" data-index="1"></button>
@@ -22,6 +29,7 @@
   </div>
     <div class="controls">
     <button id="restart">Restart</button>
+    <button id="reset-scores">Reset scores</button>
   </div>
   <script src="script.js"></script>
 </body>
