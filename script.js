@@ -25,7 +25,39 @@ function handleClick(event) {
   const index = Number(event.currentTarget.dataset.index);
   if (!isCellFree(index)) return;
   placeMark(index);
-  switchTurn();
+  finishMove();
 }
 
 cells.forEach(cell => cell.addEventListener('click', handleClick));
+
+
+const WIN_LINES = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
+  [0, 3, 6], [1, 4, 7], [2, 5, 8], // columns
+  [0, 4, 8], [2, 4, 6]             // diagonals
+];
+
+function getWinningLine() {
+  return WIN_LINES.find(([a, b, c]) =>
+    board[a] !== '' && board[a] === board[b] && board[a] === board[c]
+  ) || null;
+}
+
+function isDraw() {
+  return board.every(cell => cell !== '');
+}
+
+function finishMove() {
+  const line = getWinningLine();
+  if (line) {
+    gameOver = true;
+    statusEl.textContent = `Player ${current} wins!`;
+    return;
+  }
+  if (isDraw()) {
+    gameOver = true;
+    statusEl.textContent = "It's a draw!";
+    return;
+  }
+  switchTurn();
+}
